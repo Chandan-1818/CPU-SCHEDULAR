@@ -1,0 +1,180 @@
+/* ============================================================
+   Header.css  —  Top Navigation Bar Styles
+   ============================================================ */
+
+/* ── Main Header Bar ─────────────────────────────────────────
+   Sticky bar that stays at the top while the page scrolls.   */
+.hdr {
+  position: sticky;           /* Sticks to top when scrolling down */
+  top: 0;                     /* Sticks exactly at the viewport top */
+  z-index: 200;               /* Above all content, below toast (z:99999) */
+  height: 58px;               /* Fixed height for consistent layout */
+  display: flex;              /* Horizontal flex for logo / badge / pills */
+  align-items: center;        /* Vertically centre all children */
+  justify-content: space-between; /* Push logo left, pills right */
+  padding: 0 22px;            /* Horizontal padding */
+  /* Dark gradient background — slightly more opaque at top */
+  background: linear-gradient(180deg, rgba(3,5,13,.97), rgba(3,5,13,.82));
+  border-bottom: 1px solid var(--border-hi); /* Highlighted border divider */
+  backdrop-filter: blur(18px); /* Frosted glass effect behind semi-transparent bg */
+  gap: 14px;                  /* Space between the three sections */
+}
+
+/* ── Logo Section ────────────────────────────────────────────
+   Contains the chip icon and app name/subtitle.              */
+.hdr-logo {
+  display: flex;      /* Lay chip and text side by side */
+  align-items: center;/* Vertically align them */
+  gap: 12px;          /* Space between chip and text */
+}
+
+/* ── CPU Chip Icon ───────────────────────────────────────────
+   A decorative clipped box that resembles a CPU chip.        */
+.hdr-chip {
+  position: relative; /* Needed for absolute positioning of .pins */
+  width: 40px;        /* Square chip size */
+  height: 40px;
+  /* Dark gradient background */
+  background: linear-gradient(135deg, #091528, #040a14);
+  border: 1.5px solid var(--accent); /* Cyan border */
+  /* Parallelogram clip — gives it a angled chip look */
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);  /* Monospace for "CPU" label */
+  font-size: 9px;
+  color: var(--accent);      /* Cyan text */
+  letter-spacing: 1px;
+  box-shadow: 0 0 14px rgba(0,212,255,.3); /* Outer glow */
+}
+
+/* ── Chip Pin Row ────────────────────────────────────────────
+   Row of small vertical rectangles below the chip body,
+   simulating IC chip connection pins.                        */
+.pins {
+  position: absolute; /* Positioned at bottom of .hdr-chip */
+  bottom: -7px;       /* Extend below the chip */
+  display: flex;
+  gap: 5px;           /* Space between individual pins */
+}
+
+/* Individual pin — a thin vertical bar */
+.pins span {
+  width: 2px;           /* Very thin */
+  height: 7px;          /* Extends 7px below chip */
+  background: var(--accent); /* Cyan colour */
+  opacity: 0.4;         /* Semi-transparent for depth */
+}
+
+/* ── App Title ───────────────────────────────────────────────*/
+.hdr-logo h1 {
+  font-family: var(--disp);   /* Orbitron display font */
+  font-size: 17px;
+  font-weight: 900;           /* Heaviest available weight */
+  color: var(--accent);       /* Cyan text */
+  letter-spacing: 4px;        /* Wide tracking */
+  line-height: 1;             /* Tight line height */
+  text-shadow: 0 0 20px rgba(0,212,255,.5); /* Glow effect */
+}
+
+/* ── App Sub-title ───────────────────────────────────────────*/
+.hdr-logo p {
+  font-family: var(--mono);   /* Monospace for the subtitle */
+  font-size: 8px;
+  color: var(--text-dim);     /* Dimmed — secondary info */
+  letter-spacing: 2px;        /* Spaced for technical look */
+  margin-top: 2px;            /* Small gap below the title */
+}
+
+/* ── Algorithm Badge ─────────────────────────────────────────
+   Centre element showing the active algorithm name.          */
+.hdr-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--adim);          /* Translucent cyan background */
+  border: 1px solid var(--border-hi);
+  padding: 5px 18px;
+  /* Parallelogram shape matching the chip icon */
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.hdr-badge-lbl {
+  font-family: var(--mono);
+  font-size: 7px;           /* Very small secondary label */
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+.hdr-badge-val {
+  font-family: var(--disp); /* Orbitron for the algorithm name */
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);     /* Cyan */
+  letter-spacing: 2px;
+}
+
+/* ── Status Pills Row ────────────────────────────────────────
+   Right-side group of status indicator pills.                */
+.hdr-pills {
+  display: flex;
+  gap: 8px;           /* Space between pills */
+  align-items: center;
+}
+
+/* ── Individual Status Pill ──────────────────────────────────
+   Small bordered box containing a label + value pair.        */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;                        /* Space between dot/label/value */
+  padding: 4px 11px;               /* Comfortable internal padding */
+  border: 1px solid var(--border); /* Subtle border */
+  background: var(--surface);      /* Slightly lighter than bg */
+}
+
+/* ── Pulsing Status Dot ──────────────────────────────────────
+   Green animated dot that signals the app is running.        */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;               /* Perfect circle */
+  background: var(--accent3);       /* Green */
+  box-shadow: 0 0 7px var(--accent3); /* Green glow */
+  animation: blk 2s infinite;       /* Slow pulse animation */
+}
+
+/* Blink/pulse keyframes for the status dot */
+@keyframes blk {
+  0%, 100% { opacity: 1; }   /* Full opacity at start and end */
+  50%       { opacity: 0.2; } /* Nearly invisible at midpoint */
+}
+
+/* ── Pill Label ──────────────────────────────────────────────*/
+.plbl {
+  font-family: var(--mono);
+  font-size: 7px;         /* Very small label */
+  color: var(--text-dim); /* Dimmed */
+  letter-spacing: 2px;
+}
+
+/* ── Pill Value ──────────────────────────────────────────────*/
+.pval {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text); /* Normal text colour */
+}
+
+/* ── DB Pill Variant ─────────────────────────────────────────
+   The storage pill uses purple accent for its value text.    */
+.db-pill .pval {
+  color: var(--accent4); /* Purple for DB-related status */
+}
+
+/* ── Responsive ─────────────────────────────────────────────
+   Hide the centre badge on narrow screens to save space.     */
+@media (max-width: 700px) {
+  .hdr-badge { display: none; }  /* Hide algorithm badge */
+  .hdr { padding: 0 12px; }      /* Reduce horizontal padding */
+}

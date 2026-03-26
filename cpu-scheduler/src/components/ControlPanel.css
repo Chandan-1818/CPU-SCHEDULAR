@@ -1,0 +1,369 @@
+/* ============================================================
+   ControlPanel.css  —  Left Sidebar Control Styles
+   ============================================================ */
+
+/* ── Outer Sidebar Container ─────────────────────────────────
+   Flex column that stacks the three sections vertically.     */
+.cp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;    /* Vertical gap between each section box */
+  height: 100%; /* Fill the sticky sidebar height */
+}
+
+/* ── Section Box ─────────────────────────────────────────────
+   Reusable dark bordered card for each sidebar section.      */
+.cbox {
+  background: var(--panel);        /* Dark background */
+  border: 1px solid var(--border); /* Subtle border */
+  position: relative;              /* For the ::before glow line */
+  overflow: hidden;                /* Clip children to border box */
+}
+
+/* Subtle glowing top edge for each section box */
+.cbox::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; /* Span full width at top */
+  height: 1px;               /* Only 1px tall */
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;              /* Very subtle */
+}
+
+/* ── Flex-grow variant ───────────────────────────────────────
+   Applied to the process table section so it expands to fill
+   available vertical space in the sidebar.                   */
+.cbox-flex {
+  flex: 1;              /* Grow to fill remaining space */
+  display: flex;        /* Enable flex for internal layout */
+  flex-direction: column;
+  min-height: 0;        /* Required for flex children to scroll correctly */
+}
+
+/* ── Section Header Bar ──────────────────────────────────────
+   Small header at the top of each section with tag + title.  */
+.cbhdr {
+  display: flex;
+  align-items: center;
+  gap: 7px;                           /* Space between tag, title, count */
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border); /* Divider below header */
+}
+
+/* Numbered section tag e.g. "01", "02" */
+.ctag {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--accent2);                   /* Orange */
+  background: rgba(255,82,0,.1);           /* Translucent orange bg */
+  border: 1px solid rgba(255,82,0,.22);    /* Orange border */
+  padding: 1px 5px;
+  letter-spacing: 1px;
+}
+
+/* Section title text */
+.cttl {
+  font-family: var(--disp); /* Orbitron */
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);     /* Cyan */
+  letter-spacing: 3px;
+  flex: 1;                  /* Push count badge to the right */
+}
+
+/* Process count badge — shown in section 02 header */
+.ccnt {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 7px;
+}
+
+/* ── Algorithm Grid ──────────────────────────────────────────
+   3-column grid of algorithm selection buttons.              */
+.agrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Three equal columns */
+  gap: 4px;
+  padding: 9px; /* Internal padding around the grid */
+}
+
+/* ── Algorithm Button ────────────────────────────────────────
+   Each button shows a short code and a full algorithm name.  */
+.abtn {
+  padding: 7px 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all .15s;        /* Smooth hover transitions */
+  text-align: center;
+  display: flex;
+  flex-direction: column;      /* Stack short label above full name */
+  align-items: center;
+  gap: 2px;
+  /* Angled parallelogram shape for all buttons */
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+}
+
+/* Hover — highlight in accent cyan */
+.abtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--adim); /* Translucent cyan background */
+}
+
+/* Active state — solid cyan fill */
+.abtn.on {
+  border-color: var(--accent);
+  background: var(--accent);    /* Solid cyan fill when selected */
+  color: #03050d;               /* Dark text on bright background */
+  box-shadow: 0 0 12px rgba(0,212,255,.25); /* Glow */
+}
+
+/* Short code label e.g. "FCFS", "RR" */
+.as {
+  font-family: var(--disp); /* Orbitron */
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Full algorithm name sub-label */
+.an {
+  font-family: var(--mono);
+  font-size: 7px;
+  opacity: 0.65;      /* Secondary — dimmer than short code */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Truncate long names */
+  max-width: 88px;
+}
+
+/* Reduce opacity of full name when button is active */
+.abtn.on .an { opacity: 0.5; }
+
+/* ── Time Quantum Row ────────────────────────────────────────
+   Appears below algorithm grid only when Round Robin is active. */
+.qrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 9px;
+}
+
+/* "TIME QUANTUM" label */
+.qlbl {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* − value + control container */
+.qctl {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-hi);
+  overflow: hidden; /* Clip children to rounded border */
+}
+
+/* Decrement and increment buttons */
+.qctl button {
+  background: var(--surface);
+  border: none;
+  color: var(--accent);
+  width: 26px;
+  height: 27px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .13s;
+}
+
+.qctl button:hover { background: var(--adim); } /* Hover — cyan tint */
+
+/* Current quantum value display */
+.qctl span {
+  font-family: var(--disp);  /* Orbitron for the number */
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);      /* Cyan number */
+  width: 32px;
+  text-align: center;
+  background: var(--panel2);
+  /* Left/right borders separate value from the +/- buttons */
+  border-left:  1px solid var(--border);
+  border-right: 1px solid var(--border);
+  padding: 4px 0;
+  display: inline-block;
+}
+
+/* ── Process Table Scroll Area ───────────────────────────────
+   Grows to fill remaining sidebar space and enables overflow. */
+.pscroll {
+  flex: 1;        /* Fill remaining vertical space in .cbox-flex */
+  overflow-y: auto; /* Show scrollbar when processes overflow */
+  min-height: 0;  /* Needed for overflow to work in flex children */
+}
+
+/* ── Process Table ───────────────────────────────────────────*/
+.ptbl {
+  width: 100%;
+  border-collapse: collapse; /* No double borders between cells */
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* Table column headers */
+.ptbl th {
+  font-size: 8px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,212,255,.03); /* Very subtle header background */
+  text-align: left;
+  font-weight: 400;          /* Normal weight — not bold */
+  position: sticky;          /* Stick to top when scrolling process list */
+  top: 0;
+  z-index: 1;                /* Above row content */
+}
+
+/* ── Process Table Row ───────────────────────────────────────*/
+.prow td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;   /* Vertically centre cell content */
+}
+
+/* Highlight row on hover */
+.prow:hover td { background: rgba(0,212,255,.02); }
+
+/* ── Colour Dot ──────────────────────────────────────────────
+   Small coloured square in the first column.                 */
+.pdot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px; /* Slightly rounded square */
+}
+
+/* ── Inline Input ────────────────────────────────────────────
+   Inputs inside table cells — invisible until focused.       */
+.pi {
+  background: transparent; /* No visible background */
+  border: none;            /* No visible border by default */
+  color: var(--text);      /* Normal text colour */
+  font-family: var(--mono);
+  font-size: 11px;
+  width: 100%;             /* Fill cell width */
+  padding: 1px 0;
+  outline: none;           /* Remove browser focus ring */
+}
+
+/* On focus — show cyan underline to indicate editing */
+.pi:focus {
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent); /* Turn cyan while editing */
+}
+
+/* Name input specific — wider and bold */
+.pn {
+  font-weight: bold;
+  width: 38px;
+}
+
+/* ── Delete Button ───────────────────────────────────────────
+   Minimal "✕" button — visible on hover.                     */
+.pdel {
+  background: none;
+  border: none;
+  color: var(--text-muted);  /* Nearly invisible until hovered */
+  cursor: pointer;
+  font-size: 11px;
+  padding: 1px 3px;
+  transition: color .13s;
+}
+
+.pdel:hover { color: var(--accent2); } /* Orange on hover */
+
+/* ── Empty State ─────────────────────────────────────────────
+   Shown when no processes have been added yet.               */
+.pempty {
+  text-align: center;
+  padding: 16px !important; /* Override td default padding */
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+/* ── Add Process Button ──────────────────────────────────────
+   Full-width green button to add a new process row.         */
+.addp {
+  width: calc(100% - 18px); /* Inset from panel edges */
+  margin: 7px 9px;          /* Small margin all round */
+  padding: 7px;
+  background: rgba(26,255,110,.07); /* Translucent green */
+  border: 1px solid rgba(26,255,110,.26);
+  color: var(--accent3);            /* Green text */
+  font-family: var(--disp);
+  font-size: 8px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all .15s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+
+.addp:hover {
+  background: var(--accent3);          /* Solid green fill on hover */
+  color: #03050d;                      /* Dark text on green */
+  box-shadow: 0 0 12px rgba(26,255,110,.28); /* Green glow */
+}
+
+/* ── Action Buttons Row ──────────────────────────────────────
+   Bottom row with SIMULATE and RESET buttons side by side.  */
+.acts {
+  display: flex;
+  gap: 7px; /* Space between the two buttons */
+}
+
+/* ── Shared Action Button Styles ─────────────────────────────*/
+.run, .rst {
+  flex: 1;             /* Each takes half the available width */
+  padding: 10px;
+  font-family: var(--disp);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all .15s;
+  clip-path: polygon(7px 0%, 100% 0%, calc(100% - 7px) 100%, 0% 100%);
+}
+
+/* SIMULATE — cyan button */
+.run {
+  background: var(--adim);      /* Translucent cyan */
+  border-color: var(--accent);  /* Cyan border */
+  color: var(--accent);         /* Cyan text */
+}
+
+.run:hover {
+  background: var(--accent);   /* Solid cyan fill */
+  color: #03050d;              /* Dark text */
+  box-shadow: 0 0 16px rgba(0,212,255,.3); /* Cyan glow */
+}
+
+/* RESET — orange button */
+.rst {
+  background: rgba(255,82,0,.08); /* Translucent orange */
+  border-color: var(--accent2);   /* Orange border */
+  color: var(--accent2);          /* Orange text */
+}
+
+.rst:hover {
+  background: var(--accent2); /* Solid orange fill */
+  color: #03050d;
+}

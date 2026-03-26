@@ -1,0 +1,335 @@
+/* ============================================================
+   DBPanel.css  —  MongoDB Storage Panel Styles
+   ============================================================ */
+
+/* ── Panel Container ─────────────────────────────────────────
+   Flex column stacking buttons, terminal, and history.       */
+.dbp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;         /* Vertical spacing between sections */
+  padding: 12px 13px; /* Inner padding from panel edges */
+}
+
+/* ── Action Button Row ───────────────────────────────────────
+   Horizontal row of CRUD operation buttons.                  */
+.dbp-btns {
+  display: flex;
+  gap: 7px;       /* Space between buttons */
+  flex-wrap: wrap; /* Wrap to next line on narrow panels */
+}
+
+/* ── Shared Button Base ──────────────────────────────────────
+   All DB action buttons share these base styles.             */
+.db-btn {
+  padding: 7px 14px;
+  border: 1px solid;              /* Border colour set per variant */
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .15s;           /* Smooth colour transitions */
+  display: flex;
+  align-items: center;
+  gap: 6px;                       /* Space between icon and text */
+  /* Angled parallelogram shape */
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+}
+
+/* ── Save Button (insertOne) — purple ────────────────────────*/
+.db-btn.save {
+  border-color: var(--accent4);              /* Purple border */
+  color: var(--accent4);                     /* Purple text */
+  background: rgba(190, 79, 240, 0.08);      /* Translucent purple bg */
+}
+
+.db-btn.save:hover {
+  background: var(--accent4); /* Solid purple fill on hover */
+  color: #03050d;             /* Dark text on bright background */
+}
+
+/* ── Find Button (history) — cyan ────────────────────────────*/
+.db-btn.find {
+  border-color: var(--accent);         /* Cyan border */
+  color: var(--accent);                /* Cyan text */
+  background: var(--adim);             /* Translucent cyan bg */
+}
+
+.db-btn.find:hover {
+  background: var(--accent);           /* Solid cyan fill */
+  color: #03050d;
+  box-shadow: 0 0 14px rgba(0,212,255,.25); /* Cyan glow */
+}
+
+/* ── Drop Button (delete all) — orange ───────────────────────*/
+.db-btn.drop {
+  border-color: var(--accent2);            /* Orange border */
+  color: var(--accent2);                   /* Orange text */
+  background: rgba(255, 82, 0, 0.08);      /* Translucent orange bg */
+}
+
+.db-btn.drop:hover { background: var(--accent2); color: #03050d; }
+
+/* ── Close Button — neutral ──────────────────────────────────*/
+.db-btn.close {
+  border-color: var(--border-hi); /* Neutral border */
+  color: var(--text-dim);         /* Dimmed text */
+  background: var(--surface);
+}
+
+.db-btn.close:hover { border-color: var(--accent2); color: var(--accent2); }
+
+/* ── Terminal Window ─────────────────────────────────────────
+   Styled to resemble a macOS terminal / mongosh session.     */
+.dbp-terminal {
+  border: 1px solid var(--border);
+  overflow: hidden;               /* Clip children to border */
+  background: rgba(3,5,13,.8);   /* Near-black terminal background */
+}
+
+/* ── Terminal Title Bar ──────────────────────────────────────
+   Mimics the macOS window chrome with coloured circle buttons. */
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--panel2);                  /* Slightly lighter than terminal body */
+  border-bottom: 1px solid var(--border);
+}
+
+/* Individual macOS-style window control dots */
+.term-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%; /* Perfect circle */
+}
+
+.term-dot.red    { background: #ff5f57; } /* Close button — red */
+.term-dot.yellow { background: #febc2e; } /* Minimise — yellow */
+.term-dot.green  { background: #28c840; } /* Maximise — green */
+
+/* Terminal window title text */
+.term-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-left: 6px; /* Indent after the dot buttons */
+}
+
+/* ── Terminal Log Body ───────────────────────────────────────
+   Scrollable area where log lines are printed.              */
+.term-body {
+  padding: 8px 10px;
+  max-height: 90px;    /* Fixed height — scroll for overflow */
+  overflow-y: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.9;    /* Comfortable line spacing */
+}
+
+/* ── Log Line Colour Variants ────────────────────────────────
+   Each type maps to a colour in the terminal.               */
+.tline.dim  { color: var(--text-dim);  } /* Grey  — informational */
+.tline.info { color: var(--accent);    } /* Cyan  — status/info  */
+.tline.ok   { color: var(--accent3);   } /* Green — success      */
+.tline.err  { color: var(--accent2);   } /* Red   — error        */
+.tline.warn { color: var(--accent5);   } /* Yellow — warning     */
+
+/* ── Collection Viewer ───────────────────────────────────────
+   Shows the list of stored simulation documents.            */
+.dbp-collection {
+  border: 1px solid var(--border-hi);
+  overflow: hidden;
+  animation: fadeUp .2s ease; /* Slide up when opened */
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Collection Header Bar ───────────────────────────────────*/
+.coll-hdr {
+  padding: 7px 11px;
+  background: rgba(0,212,255,.04); /* Subtle cyan tint */
+  border-bottom: 1px solid var(--border);
+}
+
+.coll-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between collection name and count badge */
+}
+
+/* Document count badge */
+.coll-count {
+  font-size: 8px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 7px;
+  letter-spacing: 1px;
+}
+
+/* Empty collection placeholder */
+.coll-empty {
+  padding: 18px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* ── Scrollable Document List ────────────────────────────────
+   Limited height with scroll — prevents the panel growing too tall. */
+.coll-scroll {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+/* ── Document Card ───────────────────────────────────────────
+   One card per saved simulation document.                   */
+.doc-card {
+  padding: 10px 11px;
+  border-bottom: 1px solid var(--border); /* Divider between cards */
+  display: flex;
+  flex-direction: column;
+  gap: 7px;               /* Vertical spacing between card sections */
+  transition: background .14s;
+}
+
+.doc-card:last-child { border-bottom: none; } /* No border after last card */
+
+.doc-card:hover { background: rgba(0,212,255,.018); } /* Subtle hover highlight */
+
+/* ── Document Header ─────────────────────────────────────────
+   Shows _id, algorithm badge, and timestamp in a flex row.  */
+.doc-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap; /* Wrap on narrow panels */
+}
+
+/* _id display — truncated with ellipsis */
+.doc-id {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; /* Prevent id from taking full row width */
+}
+
+.doc-id b { color: var(--text); } /* Highlight the id value itself */
+
+/* Algorithm badge — coloured border and text per algorithm */
+.doc-algo {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border: 1px solid;
+}
+
+/* ── Per-Algorithm Colour Variants ───────────────────────────
+   Each algorithm gets its own accent colour.                */
+.algo-fcfs       { border-color:rgba(0,212,255,.4);  color:var(--accent);  background:rgba(0,212,255,.07);  }
+.algo-sjf        { border-color:rgba(255,82,0,.4);   color:var(--accent2); background:rgba(255,82,0,.07);   }
+.algo-srtf       { border-color:rgba(26,255,110,.4); color:var(--accent3); background:rgba(26,255,110,.07); }
+.algo-rr         { border-color:rgba(190,79,240,.4); color:var(--accent4); background:rgba(190,79,240,.07); }
+.algo-priority   { border-color:rgba(255,190,0,.4);  color:var(--accent5); background:rgba(255,190,0,.07);  }
+.algo-priority_p { border-color:rgba(255,45,111,.4); color:#ff2d6f;        background:rgba(255,45,111,.07); }
+
+/* Timestamp — right-aligned, very dimmed */
+.doc-ts {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-muted);
+  margin-left: auto;   /* Push to the right edge */
+  white-space: nowrap;
+}
+
+/* ── Process Chip List ───────────────────────────────────────
+   Inline list of mini chips — one per process in the document. */
+.doc-procs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Individual process chip — bordered in the process's colour */
+.doc-proc-chip {
+  display: flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 8px;
+  border: 1px solid; /* Colour set inline via style prop */
+  padding: 2px 7px;
+  gap: 2px;
+}
+
+/* Secondary info (arrival and burst) inside the chip */
+.doc-proc-info {
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+/* ── Metrics Strip ───────────────────────────────────────────
+   Compact row showing the four saved metric values.         */
+.doc-metrics {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-dim); /* Label text is dim */
+}
+
+.doc-metrics span b {
+  font-weight: 700;
+  margin-left: 4px; /* Space between label and value */
+}
+
+/* ── Document Action Buttons ─────────────────────────────────
+   RESTORE and DELETE buttons at the bottom of each card.   */
+.doc-actions {
+  display: flex;
+  gap: 7px;
+}
+
+/* Shared action button base */
+.doc-btn {
+  padding: 4px 11px;
+  border: 1px solid;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .14s;
+}
+
+/* RESTORE — cyan accent */
+.doc-btn.restore {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--adim);
+}
+
+.doc-btn.restore:hover { background: var(--accent); color: #03050d; }
+
+/* DELETE — neutral, highlights on hover */
+.doc-btn.del {
+  border-color: var(--border);
+  color: var(--text-dim);
+  background: transparent;
+}
+
+.doc-btn.del:hover { border-color: var(--accent2); color: var(--accent2); }

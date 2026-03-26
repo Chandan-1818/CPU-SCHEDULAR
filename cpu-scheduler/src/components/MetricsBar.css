@@ -1,0 +1,98 @@
+/* ============================================================
+   MetricsBar.css  —  Performance Metric Card Styles
+   ============================================================ */
+
+/* ── Card Grid ───────────────────────────────────────────────
+   Four equal-width cards in a row.                           */
+.mb {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 9px;
+  padding: 12px 13px; /* Inner padding from panel edges */
+}
+
+/* ── Metric Card ─────────────────────────────────────────────
+   Individual card with a coloured accent.                    */
+.mc {
+  background: var(--panel2);       /* Slightly lighter than panel */
+  border: 1px solid var(--border);
+  padding: 12px 11px 10px;
+  position: relative;
+  overflow: hidden;               /* Clip the bottom line to card */
+  animation: mcIn .36s ease both; /* Fade-in slide-up animation */
+}
+
+/* Card entrance animation */
+@keyframes mcIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Corner Decorations ──────────────────────────────────────
+   Small L-shaped bracket lines in the top corners.
+   Use the --mc CSS variable for colour theming.              */
+.mc-tl, .mc-tr {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--mc); /* Inherits the card's accent colour */
+  border-style: solid;
+  opacity: 0.4;            /* Subtle — decorative only */
+}
+
+.mc-tl {
+  top: 4px; left: 4px;            /* Top-left corner */
+  border-width: 1px 0 0 1px;      /* Only top and left borders */
+}
+
+.mc-tr {
+  top: 4px; right: 4px;           /* Top-right corner */
+  border-width: 1px 1px 0 0;      /* Only top and right borders */
+}
+
+/* ── Card Label ──────────────────────────────────────────────
+   Small uppercase metric name at the top of the card.       */
+.mc-lbl {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 7px; /* Space between label and value */
+}
+
+/* ── Primary Value ───────────────────────────────────────────
+   Large prominent number — uses the card's accent colour.   */
+.mc-val {
+  font-family: var(--disp); /* Orbitron for large numbers */
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--mc);                  /* Card accent colour */
+  text-shadow: 0 0 16px var(--mc);   /* Matching glow */
+  line-height: 1;
+}
+
+/* ── Unit Text ───────────────────────────────────────────────
+   Small unit label below the value.                         */
+.mc-unit {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ── Bottom Accent Line ──────────────────────────────────────
+   A 2px glowing line at the very bottom of the card.        */
+.mc-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0; /* Full-width at bottom edge */
+  height: 2px;
+  background: var(--mc);             /* Card accent colour */
+  opacity: 0.5;
+  box-shadow: 0 0 7px var(--mc);     /* Matching glow */
+}
+
+/* ── Responsive: 2 columns on narrow screens ─────────────────*/
+@media (max-width: 660px) {
+  .mb { grid-template-columns: repeat(2, 1fr); }
+}

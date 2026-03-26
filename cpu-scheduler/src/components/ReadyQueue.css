@@ -1,0 +1,176 @@
+/* ============================================================
+   ReadyQueue.css  —  Ready Queue Visualiser Styles
+   ============================================================ */
+
+/* ── Outer Wrapper ───────────────────────────────────────────
+   Flex column that stacks the arrow label, chip row,
+   and CPU bar vertically with consistent spacing.            */
+.rq-wrap {
+  padding: 13px 15px;     /* Inner padding from panel edges */
+  display: flex;
+  flex-direction: column; /* Stack sections top to bottom */
+  gap: 12px;              /* Vertical gap between each section */
+}
+
+/* ── Section Label ───────────────────────────────────────────
+   Small directional label above the chip row.               */
+.rq-arrow-lbl {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* ── Chip Track ──────────────────────────────────────────────
+   Horizontal flex row that holds the process chips and
+   arrow separators. Wraps on narrow screens.                 */
+.rq-track {
+  display: flex;
+  align-items: center; /* Vertically centre chips and arrows */
+  flex-wrap: wrap;     /* Wrap to next line if too many processes */
+  gap: 2px;            /* Minimal gap — arrows provide visual spacing */
+  min-height: 70px;    /* Reserve space even when empty */
+}
+
+/* ── Process Chip ────────────────────────────────────────────
+   Small card-like element for each process in the queue.
+   Uses --pc CSS variable for per-process colour theming.    */
+.rq-chip {
+  position: relative;           /* Needed for absolute positioning of .rq-num */
+  display: flex;
+  flex-direction: column;       /* Stack colour stripe above body content */
+  width: 60px;                  /* Fixed width for all chips */
+  border: 1px solid var(--pc, var(--border)); /* Border uses process colour */
+  background: var(--panel2);
+  animation: chipIn .28s ease both;           /* Entrance animation */
+  overflow: hidden;             /* Clip colour stripe to chip corners */
+}
+
+/* Chip entrance animation — drops in from above */
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(-8px) scale(.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1);      }
+}
+
+/* ── Chip Top Colour Stripe ──────────────────────────────────
+   A 3px tall coloured bar at the very top of each chip.     */
+.rq-top {
+  height: 3px;   /* Thin stripe */
+  width: 100%;   /* Full chip width */
+  /* background and boxShadow are set inline using the process colour */
+}
+
+/* ── Chip Body ───────────────────────────────────────────────
+   Main content area with name and metrics.                  */
+.rq-body {
+  padding: 5px 5px 4px;
+  display: flex;
+  flex-direction: column; /* Stack name and info rows */
+  align-items: center;    /* Centre-align all text */
+  gap: 1px;               /* Tight gap between rows */
+}
+
+/* Process name — large relative to the chip */
+.rq-name {
+  font-family: var(--disp); /* Orbitron */
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pc);         /* Process-specific colour */
+}
+
+/* Secondary info rows — arrival, burst, priority */
+.rq-info {
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--text-dim); /* Dimmed secondary info */
+}
+
+/* ── Queue Position Number ───────────────────────────────────
+   Small 1-based index in the top-right corner of each chip. */
+.rq-num {
+  position: absolute; /* Float over the chip content */
+  top: 4px;
+  right: 4px;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--text-muted); /* Very dim — just a subtle hint */
+}
+
+/* ── Arrow Separator ─────────────────────────────────────────
+   Small "▶" glyph between chips to show flow direction.     */
+.rq-arr {
+  font-size: 8px;
+  color: var(--text-muted); /* Very dim */
+  padding: 0 1px;
+  align-self: center;       /* Vertically centre between chips */
+}
+
+/* ── CPU Execution Trace Section ────────────────────────────
+   Contains the label and the mini bar chart below the chips. */
+.rq-cpu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Space between label and bar */
+}
+
+/* Section label above the bar */
+.rq-cpu-lbl {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* ── Mini CPU Bar ────────────────────────────────────────────
+   Compact proportional execution trace bar.                 */
+.rq-cpu-bar {
+  display: flex;                   /* Segments laid side by side */
+  height: 20px;                    /* Compact height */
+  border: 1px solid var(--border); /* Outer border */
+  overflow: hidden;                /* Clip segments to border */
+}
+
+/* ── Individual CPU Segment ──────────────────────────────────
+   Width is set via flex (proportional to duration).         */
+.rq-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3px;              /* Ensure tiny segments are visible */
+  transition: filter .12s;     /* Smooth hover brightness */
+}
+
+.rq-seg:hover { filter: brightness(1.4); } /* Brighten on hover */
+
+/* Process name label inside the segment */
+.rq-seg span {
+  font-family: var(--mono);
+  font-size: 7px;
+  color: rgba(3,5,13,.85); /* Dark text on bright background */
+  pointer-events: none;    /* Don't block hover on parent */
+}
+
+/* ── IDLE Segment ────────────────────────────────────────────
+   Shown as a diagonal hatch pattern — same as in GanttChart. */
+.rq-seg.idle {
+  background: repeating-linear-gradient(
+    45deg,
+    #0c1828 0, #0c1828 3px,
+    #070b14 3px, #070b14 6px
+  ) !important; /* Override inline background style */
+}
+
+/* ── Empty State ─────────────────────────────────────────────*/
+.rq-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.rq-empty span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}

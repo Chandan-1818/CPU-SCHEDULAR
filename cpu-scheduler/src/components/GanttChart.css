@@ -1,0 +1,178 @@
+/* ============================================================
+   GanttChart.css  —  Execution Timeline Visual Styles
+   ============================================================ */
+
+/* ── Wrapper ─────────────────────────────────────────────────
+   Adds consistent padding and provides a position context
+   for the fixed tooltip.                                      */
+.gc-wrap {
+  padding: 13px 15px 34px; /* Extra bottom padding for the axis ticks */
+  position: relative;      /* Needed as reference for layout */
+}
+
+/* ── Gantt Track ─────────────────────────────────────────────
+   The horizontal bar that contains all execution blocks.     */
+.gc-track {
+  display: flex;                   /* Blocks laid out side by side */
+  height: 52px;                    /* Fixed height for all blocks */
+  border: 1px solid var(--border); /* Outer border around the track */
+  overflow: hidden;                /* Clip blocks to the track bounds */
+}
+
+/* ── Gantt Block (Base) ──────────────────────────────────────
+   Shared styles for all blocks, both process and idle.       */
+.gcb {
+  height: 100%;                   /* Fill track height */
+  display: flex;
+  align-items: center;
+  justify-content: center;        /* Centre the process name label */
+  flex-shrink: 0;                 /* Never compress — widths are percentages */
+  cursor: pointer;
+  transition: filter .12s, transform .12s; /* Smooth hover effects */
+  animation: blkIn .3s ease both;  /* Slide-in animation on render */
+  position: relative;             /* Needed for ::after overlay */
+}
+
+/* ── Slide-in Animation ──────────────────────────────────────
+   Blocks scale in from the left on first render.             */
+@keyframes blkIn {
+  from { opacity: 0; transform: scaleX(0.1); transform-origin: left; }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+/* ── Sheen Overlay ───────────────────────────────────────────
+   Subtle top-to-bottom white gradient on each block,
+   simulating a light source from above.                      */
+.gcb::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* Cover the entire block */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.13) 0%, /* Light sheen at top */
+    transparent 55%            /* Fades to nothing at midpoint */
+  );
+  pointer-events: none; /* Allow mouse events to pass through */
+}
+
+/* Brightness and slight scale-up on hover for interactivity */
+.gcb:hover {
+  filter: brightness(1.35);
+  transform: scaleY(1.07); /* Slight height expansion */
+  z-index: 1;              /* Bring above adjacent blocks */
+}
+
+/* ── IDLE Block ──────────────────────────────────────────────
+   CPU idle periods shown as a diagonal hatched pattern.      */
+.gcb.idle {
+  /* Repeating diagonal stripe pattern — no solid fill */
+  background: repeating-linear-gradient(
+    45deg,
+    #0e1a2c 0,   #0e1a2c 5px, /* Dark stripe */
+    #080c18 5px, #080c18 10px  /* Slightly darker stripe */
+  );
+  cursor: default; /* No pointer — IDLE is not interactive */
+}
+
+/* IDLE blocks don't respond to hover effects */
+.gcb.idle:hover { filter: none; transform: none; }
+
+/* ── Block Label ─────────────────────────────────────────────
+   Process name text inside each block.                       */
+.gcb-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: bold;
+  color: rgba(3,5,13,.88); /* Dark text on bright background */
+  pointer-events: none;    /* Text doesn't interfere with hover events */
+  position: relative;      /* Above the ::after sheen layer */
+  z-index: 1;
+  white-space: nowrap;     /* Don't wrap process name */
+}
+
+/* IDLE block label uses dim text instead of dark */
+.gcb.idle .gcb-lbl { color: var(--text-dim); }
+
+/* ── Time Axis ───────────────────────────────────────────────
+   Thin row below the track with time tick labels.            */
+.gc-axis {
+  position: relative;
+  height: 20px;    /* Fixed height for the tick labels */
+  margin-top: 3px; /* Small gap between track and axis */
+}
+
+/* ── Time Tick ───────────────────────────────────────────────
+   Individual time marker positioned absolutely along the axis. */
+.tick {
+  position: absolute;
+  transform: translateX(-50%);   /* Centre tick over its position */
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  white-space: nowrap; /* Prevent wrapping of time numbers */
+}
+
+/* Small vertical line above each tick label */
+.tick::before {
+  content: "";
+  position: absolute;
+  top: -4px;       /* Above the text */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 4px;     /* 4px tall tick line */
+  background: var(--border-hi);
+}
+
+/* ── Empty State ─────────────────────────────────────────────*/
+.gc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 34px;
+}
+
+.gc-ico { font-size: 22px; opacity: 0.14; } /* Faint decorative icon */
+
+.gc-empty span:last-child {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ── Hover Tooltip ───────────────────────────────────────────
+   Dark floating card that appears near the cursor.           */
+.gc-tip {
+  background: var(--panel2);         /* Slightly lighter dark background */
+  border: 1px solid var(--border-hi);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text);
+  pointer-events: none;              /* Never intercept mouse events */
+  box-shadow: 0 4px 22px rgba(0,0,0,.7); /* Deep shadow for floating feel */
+  min-width: 130px;
+}
+
+/* Process name in the tooltip — uses the block's colour */
+.gc-tip-pid {
+  font-family: var(--disp);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+/* Label / value row in tooltip */
+.gc-tip-row {
+  display: flex;
+  justify-content: space-between; /* Push label left, value right */
+  gap: 14px;
+  padding: 1px 0;
+}
+
+/* Dimmed label on the left */
+.gc-tip-row span:first-child { color: var(--text-dim); }

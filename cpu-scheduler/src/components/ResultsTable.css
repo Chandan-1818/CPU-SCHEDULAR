@@ -1,0 +1,95 @@
+/* ============================================================
+   ResultsTable.css  —  Per-Process Results Table Styles
+   ============================================================ */
+
+/* ── Wrapper ─────────────────────────────────────────────────
+   Enables horizontal scroll if the table is too wide.       */
+.rt-wrap {
+  overflow-x: auto;
+  padding: 0 13px 13px; /* Inset from panel edges */
+}
+
+/* ── Table ───────────────────────────────────────────────────*/
+.rt {
+  width: 100%;
+  border-collapse: collapse; /* No gaps/double-borders between cells */
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ── Column Headers ──────────────────────────────────────────*/
+.rt th {
+  background: rgba(0,212,255,.04); /* Subtle cyan tint */
+  color: var(--accent);
+  padding: 7px 9px;
+  text-align: left;
+  border: 1px solid var(--border);
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 400;       /* Not bold — headers are labels, not headings */
+  white-space: nowrap;    /* Prevent header text from wrapping */
+  position: sticky;       /* Stick when the table body scrolls */
+  top: 0;
+  z-index: 1;             /* Above cell content */
+}
+
+/* ── Data Rows ───────────────────────────────────────────────
+   Each row gets a slide-in-from-left entrance animation.    */
+.rt-row {
+  animation: rowIn .28s ease both; /* Staggered via inline animationDelay */
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-5px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ── Data Cells ──────────────────────────────────────────────*/
+.rt td {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap; /* Prevent cell content from wrapping */
+}
+
+/* Zebra stripe — alternate row tinting for readability */
+.rt tr:nth-child(even) td {
+  background: rgba(255,255,255,.01);
+}
+
+/* Highlight row on hover */
+.rt tr:hover td {
+  background: rgba(0,212,255,.02);
+}
+
+/* ── PID Cell ────────────────────────────────────────────────
+   Flex row with colour dot + name.                          */
+.rt-pid {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+/* Small rounded square — same colour as the process */
+.rt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0; /* Never compress the dot */
+}
+
+/* ── Empty State ─────────────────────────────────────────────*/
+.rt-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+}
+
+.rt-empty span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}

@@ -1,0 +1,123 @@
+/* ============================================================
+   index.css  —  Global Styles, CSS Variables & Reset
+   This file is imported once in index.js and applies to the
+   entire application. All component CSS files inherit these
+   custom properties (CSS variables).
+   ============================================================ */
+
+/* ── CSS Custom Properties (Variables) ──────────────────────
+   Defining all design tokens in :root makes them available
+   everywhere and makes future theme changes trivial.        */
+:root {
+  /* Background layers from darkest to lightest surface */
+  --bg:         #03050d;          /* Page background — near-black blue-tinted dark */
+  --surface:    #06091a;          /* Slightly lighter surface for inputs/table rows */
+  --panel:      #080c1c;          /* Main panel/card background colour */
+  --panel2:     #0b1020;          /* Secondary panel — slightly lighter than panel */
+
+  /* Border colours */
+  --border:     #121b32;          /* Default border — subtle, low contrast */
+  --border-hi:  #192b4a;          /* Highlighted border — used on hover/focus */
+
+  /* Accent colours — each used for a specific semantic purpose */
+  --accent:     #00d4ff;          /* Primary accent: cyan/electric-blue */
+  --adim:       rgba(0,212,255,0.10); /* Translucent version of accent for backgrounds */
+  --accent2:    #ff5200;          /* Secondary accent: orange — used for warnings/reset */
+  --accent3:    #1aff6e;          /* Green accent — success states, CPU utilisation */
+  --accent4:    #be4ff0;          /* Purple accent — DB/storage related elements */
+  --accent5:    #ffbe00;          /* Yellow accent — warning log messages */
+
+  /* Text colours */
+  --text:       #aac8ec;          /* Main readable text — soft blue-white */
+  --text-dim:   #324c6c;          /* Dimmed labels and secondary info */
+  --text-muted: #1b2d42;          /* Very dim text — placeholders, decorative */
+
+  /* Font stacks — referenced by components via var(--mono) etc. */
+  --mono:  "Share Tech Mono", monospace; /* Monospace for code, IDs, terminals */
+  --ui:    "Rajdhani", sans-serif;       /* UI body text and labels */
+  --disp:  "Orbitron", monospace;        /* Display/heading font for prominent values */
+}
+
+/* ── Universal Box-Sizing Reset ─────────────────────────────
+   Apply border-box sizing to every element so that padding
+   and borders are included inside declared widths/heights.  */
+*,
+*::before,
+*::after {
+  margin: 0;          /* Remove default margin from all elements */
+  padding: 0;         /* Remove default padding from all elements */
+  box-sizing: border-box; /* Include border+padding in element dimensions */
+}
+
+/* ── HTML Base Font Size ─────────────────────────────────── */
+html {
+  font-size: 15px; /* Base rem unit — 1rem = 15px throughout the app */
+}
+
+/* ── Body Base Styles ────────────────────────────────────── */
+body {
+  font-family: var(--ui);         /* Use Rajdhani as the default UI font */
+  background: var(--bg);          /* Deep dark background */
+  color: var(--text);             /* Soft blue-white default text */
+  min-height: 100vh;              /* Body is at least full viewport height */
+  overflow-x: hidden;             /* Prevent horizontal scroll */
+
+  /* Subtle dot-grid background pattern using two overlapping gradients */
+  background-image:
+    linear-gradient(rgba(0,212,255,.02) 1px, transparent 1px),   /* Horizontal lines */
+    linear-gradient(90deg, rgba(0,212,255,.02) 1px, transparent 1px); /* Vertical lines */
+  background-size: 36px 36px;     /* Grid cell size — 36×36px squares */
+}
+
+/* ── Ambient Top Glow ────────────────────────────────────── */
+/* A radial gradient pseudo-element that creates a soft blue
+   glow emanating from the top of the screen — adds depth   */
+body::before {
+  content: "";                    /* Required for pseudo-elements to appear */
+  position: fixed;                /* Fixed so it covers the full viewport always */
+  inset: 0;                       /* Shorthand for top/right/bottom/left = 0 */
+  pointer-events: none;           /* Clicks pass straight through this layer */
+  z-index: 0;                     /* Behind all content */
+  /* Elliptical gradient positioned at top-centre of screen */
+  background: radial-gradient(ellipse 80% 35% at 50% -5%,
+    rgba(0,80,200,.15) 0%, transparent 65%);
+}
+
+/* ── CRT Scanline Overlay ────────────────────────────────── */
+/* Repeating thin horizontal lines that simulate an old CRT
+   monitor effect — gives the app a retro-futuristic feel   */
+body::after {
+  content: "";                    /* Required for the pseudo-element to render */
+  position: fixed;                /* Covers the entire viewport permanently */
+  inset: 0;                       /* Fills all four edges */
+  pointer-events: none;           /* Never blocks mouse events */
+  z-index: 9990;                  /* Sits on top of almost everything */
+  /* Alternating transparent and semi-opaque stripes, 4px tall */
+  background: repeating-linear-gradient(
+    0deg,                         /* Horizontal stripes (0° = top-to-bottom) */
+    transparent 0,                /* Transparent for first 3px */
+    transparent 3px,
+    rgba(0,0,0,.05) 3px,          /* Slightly dark line at 3px */
+    rgba(0,0,0,.05) 4px           /* Line ends at 4px, pattern repeats */
+  );
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+/* Style the browser scrollbar to match the dark theme       */
+::-webkit-scrollbar {
+  width: 4px;   /* Thin vertical scrollbar */
+  height: 4px;  /* Thin horizontal scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface); /* Track behind the thumb */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hi); /* The draggable thumb */
+  border-radius: 2px;           /* Slightly rounded thumb edges */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,212,255,.25); /* Highlight thumb on hover */
+}

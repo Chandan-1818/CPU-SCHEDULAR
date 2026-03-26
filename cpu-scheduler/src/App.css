@@ -1,0 +1,223 @@
+/* ============================================================
+   App.css  —  Root Layout & Shared Panel Styles
+   Defines the two-column grid layout, tab navigation,
+   reusable panel box component, and responsive breakpoints.
+   ============================================================ */
+
+/* ── App Root Container ──────────────────────────────────────
+   The outermost div that wraps the entire application.
+   Uses a column flex so the header stacks above the layout.  */
+.app {
+  min-height: 100vh;       /* Always fills the full viewport height */
+  display: flex;           /* Enable flex layout for vertical stacking */
+  flex-direction: column;  /* Header on top, layout below */
+  position: relative;      /* Creates a stacking context above body pseudo-elements */
+  z-index: 1;              /* Sits above the body::before glow and ::after scanlines */
+}
+
+/* ── Two-Column Page Layout ──────────────────────────────────
+   Uses CSS Grid to divide the page into:
+     - Left column  (290px): sticky control sidebar
+     - Right column (1fr):   main content area                */
+.layout {
+  flex: 1;                      /* Expand to fill remaining vertical space */
+  display: grid;                /* CSS Grid for the two-column layout */
+  grid-template-columns: 290px 1fr; /* Fixed sidebar + flexible content */
+  gap: 14px;                    /* Gap between sidebar and content columns */
+  padding: 14px 18px 20px;      /* Page padding: top / horizontal / bottom */
+  max-width: 1680px;            /* Cap the layout width on ultrawide monitors */
+  margin: 0 auto;               /* Centre the layout horizontally */
+  width: 100%;                  /* Stretch to fill parent width */
+}
+
+/* ── Left Sidebar ────────────────────────────────────────────
+   The sidebar sticks to the top of the viewport while the
+   user scrolls through results on the right.                 */
+.sidebar {
+  position: sticky;                    /* Stick relative to scroll container */
+  top: calc(58px + 14px);              /* 58px header height + 14px gap */
+  height: calc(100vh - 58px - 28px);   /* Viewport minus header minus padding */
+  overflow-y: auto;                    /* Enable scrolling if content overflows */
+  display: flex;                       /* Flex column for ControlPanel */
+  flex-direction: column;
+}
+
+/* ── Right Content Area ──────────────────────────────────────
+   Holds the tab bar, active tab pane, and the DB panel.      */
+.content {
+  display: flex;          /* Stack children vertically */
+  flex-direction: column;
+  gap: 12px;              /* Space between tab bar, tab pane, and DB panel */
+  min-width: 0;           /* Prevent grid blowout — flex/grid children need this */
+}
+
+/* ── Tab Navigation Bar ──────────────────────────────────────
+   Horizontal row of tab buttons at the top of the content area. */
+.tabs {
+  display: flex;                   /* Lay tabs out in a horizontal row */
+  border: 1px solid var(--border); /* Outer border wrapping all tabs */
+  background: var(--surface);      /* Background for the unpressed tab row */
+  overflow: hidden;                /* Clip children to border bounds */
+  flex-shrink: 0;                  /* Never let the tab bar shrink */
+}
+
+/* ── Individual Tab Button ───────────────────────────────────
+   Each tab occupies an equal share of the tab bar width.      */
+.tab {
+  flex: 1;                          /* Each tab takes equal width */
+  padding: 9px 12px;                /* Internal spacing */
+  background: transparent;          /* Transparent by default */
+  border: none;                     /* No individual border — tabs share .tabs border */
+  border-right: 1px solid var(--border); /* Divider between tabs */
+  color: var(--text-dim);           /* Dimmed text for inactive tabs */
+  font-family: var(--disp);         /* Orbitron display font */
+  font-size: 9px;                   /* Small caps size */
+  font-weight: 700;                 /* Bold weight */
+  letter-spacing: 2px;              /* Spread letters for technical look */
+  cursor: pointer;                  /* Show pointer cursor on hover */
+  transition: all 0.15s;            /* Smooth colour/background transitions */
+  position: relative;               /* Needed for the ::after underline indicator */
+}
+
+/* Remove the right border from the last tab (no dangling right edge) */
+.tab:last-child {
+  border-right: none;
+}
+
+/* ── Active Indicator Underline ─────────────────────────────
+   A thin animated line that slides in below the active tab.   */
+.tab::after {
+  content: "";                    /* Required for pseudo-elements */
+  position: absolute;             /* Positioned relative to .tab */
+  bottom: 0;                      /* Sits at the very bottom of the tab */
+  left: 0;
+  right: 0;
+  height: 2px;                    /* Thin accent underline */
+  background: var(--accent);      /* Cyan accent colour */
+  transform: scaleX(0);           /* Hidden by default (zero width) */
+  transition: transform 0.15s;    /* Animate the reveal */
+}
+
+/* Hover state — brightens the tab and shows accent background */
+.tab:hover {
+  color: var(--accent);          /* Switch to accent cyan on hover */
+  background: var(--adim);       /* Translucent accent background */
+}
+
+/* Active state — full cyan colour with subtle highlight background */
+.tab.active {
+  color: var(--accent);                    /* Accent cyan text */
+  background: rgba(0, 212, 255, 0.05);     /* Very subtle highlight */
+}
+
+/* Scale the underline to full width when tab is active */
+.tab.active::after {
+  transform: scaleX(1); /* Reveal the full-width underline */
+}
+
+/* ── Tab Pane ────────────────────────────────────────────────
+   Container for the content of each tab. Stacks panel boxes
+   vertically. Applies a fade-up entrance animation.          */
+.tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                   /* Space between panel boxes within a tab */
+  animation: fadeUp 0.22s ease; /* Entry animation when tab switches */
+}
+
+/* Fade-up entrance animation for tab content */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); } /* Start below, invisible */
+  to   { opacity: 1; transform: translateY(0);   } /* End at natural position */
+}
+
+/* ── Panel Box ───────────────────────────────────────────────
+   Reusable dark bordered card component used throughout the
+   content area. Each panel box has a glowing top edge and a
+   header bar with a tag + title.                             */
+.pbox {
+  background: var(--panel);          /* Dark panel background */
+  border: 1px solid var(--border);   /* Subtle border */
+  position: relative;                /* Stacking context for ::before */
+  overflow: hidden;                  /* Clip glow line to panel bounds */
+}
+
+/* Glowing top edge — a horizontal gradient line at the panel's top */
+.pbox::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; /* Spans full width at the very top */
+  height: 1px;               /* Only 1px tall */
+  background: linear-gradient(90deg,
+    transparent,              /* Fades from nothing on the left */
+    var(--accent),            /* Peaks at cyan in the middle */
+    transparent               /* Fades back to nothing on the right */
+  );
+  opacity: 0.3;               /* Subtle — not too bright */
+}
+
+/* ── Panel Box Header Bar ────────────────────────────────────
+   The labelled strip at the top of each panel box,
+   containing a numbered tag and a title.                     */
+.pbox-bar {
+  display: flex;              /* Lay tag and title in a row */
+  align-items: center;        /* Vertically centre content */
+  gap: 8px;                   /* Space between tag and title */
+  padding: 8px 13px;          /* Comfortable padding */
+  border-bottom: 1px solid var(--border); /* Divider below header */
+}
+
+/* ── Numbered Tag ────────────────────────────────────────────
+   Small badge like "01", "02", "DB" in the panel header.    */
+.ptag {
+  font-family: var(--mono);                  /* Monospace font */
+  font-size: 8px;                            /* Small */
+  color: var(--accent2);                     /* Orange text */
+  background: rgba(255, 82, 0, 0.10);        /* Translucent orange background */
+  border: 1px solid rgba(255, 82, 0, 0.22);  /* Orange border */
+  padding: 1px 5px;                          /* Tight internal padding */
+  letter-spacing: 1px;                       /* Spaced characters */
+}
+
+/* DB-specific tag variant uses purple accent instead of orange */
+.db-tag {
+  color: var(--accent4);
+  background: rgba(190, 79, 240, 0.10);
+  border-color: rgba(190, 79, 240, 0.22);
+}
+
+/* ── Panel Title ─────────────────────────────────────────────
+   The main panel heading in the Orbitron display font.       */
+.ptitle {
+  font-family: var(--disp);  /* Orbitron for heading */
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);      /* Cyan accent colour */
+  letter-spacing: 3px;       /* Wide tracking for technical aesthetic */
+}
+
+/* ── Panel Sub-Title ─────────────────────────────────────────
+   Optional secondary label pushed to the right (e.g. collection name). */
+.ptitle-sub {
+  font-family: var(--mono);  /* Monospace for code-like collection name */
+  font-size: 8px;
+  color: var(--text-dim);    /* Dimmed — secondary information */
+  letter-spacing: 1px;
+  margin-left: auto;          /* Push to the far right of the flex row */
+}
+
+/* ── Responsive Layout ───────────────────────────────────────
+   On narrow screens, collapse the two-column grid to a single
+   column and make the sidebar non-sticky.                    */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr; /* Single column on mobile */
+    padding: 10px;              /* Reduced padding on small screens */
+  }
+
+  .sidebar {
+    position: static;     /* No longer sticky — flows naturally */
+    height: auto;         /* Shrinks to fit content */
+    overflow: visible;    /* No scroll needed */
+  }
+}

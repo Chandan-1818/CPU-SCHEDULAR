@@ -1,0 +1,67 @@
+/* ============================================================
+   Toast.css  —  Floating Notification Styles
+   ============================================================ */
+
+/* ── Toast Container ─────────────────────────────────────────
+   Fixed position so the toast always appears in the same
+   location regardless of scroll position.                   */
+.toast {
+  position: fixed;        /* Always in the same viewport location */
+  top: 70px;              /* Below the sticky header (58px) + 12px gap */
+  right: 22px;            /* Anchored to the right edge */
+  z-index: 99999;         /* Above absolutely everything else */
+
+  padding: 10px 17px;     /* Comfortable internal spacing */
+  border: 1px solid;      /* Border colour set by type variant */
+
+  font-family: var(--mono);
+  font-size: 11px;
+
+  display: flex;
+  align-items: center;    /* Vertically centre icon and text */
+  gap: 8px;               /* Space between icon and message */
+
+  /* Start off-screen to the right — slides in when .visible is added */
+  transform: translateX(130%);
+  opacity: 0;
+
+  /* Smooth spring-like entrance with cubic-bezier easing */
+  transition:
+    transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.3),
+    opacity   0.28s;
+
+  pointer-events: none;   /* Never block clicks underneath */
+  max-width: 320px;       /* Cap width on long messages */
+  backdrop-filter: blur(10px); /* Frosted glass behind semi-transparent bg */
+}
+
+/* ── Visible State ───────────────────────────────────────────
+   Applied by React when show === true.
+   Slides the toast into view from the right.               */
+.toast.visible {
+  transform: translateX(0); /* Move to natural position */
+  opacity: 1;               /* Fully opaque */
+}
+
+/* ── Success Variant (type="ok") — green ─────────────────────*/
+.toast.ok {
+  background: rgba(3,5,13,.95);          /* Near-black semi-transparent bg */
+  border-color: var(--accent3);          /* Green border */
+  color: var(--accent3);                 /* Green text */
+  box-shadow: 0 0 18px rgba(26,255,110,.18); /* Green ambient glow */
+}
+
+/* ── Error Variant (type="err") — orange ─────────────────────*/
+.toast.err {
+  background: rgba(3,5,13,.95);          /* Same dark bg */
+  border-color: var(--accent2);          /* Orange border */
+  color: var(--accent2);                 /* Orange text */
+  box-shadow: 0 0 18px rgba(255,82,0,.18); /* Orange ambient glow */
+}
+
+/* ── Icon ────────────────────────────────────────────────────
+   Slightly larger than the message text for visual hierarchy. */
+.toast-icon {
+  font-size: 13px;
+  flex-shrink: 0; /* Never compress the icon */
+}
